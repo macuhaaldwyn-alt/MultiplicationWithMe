@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌟 Multiplication Magic!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #1a1a2e;
+  --card: #16213e;
+  --card2: #0f3460;
+  --yellow: #f5c518;
+  --orange: #ff6b35;
+  --pink: #e94560;
+  --teal: #00b4d8;
+  --green: #06d6a0;
+  --purple: #b388ff;
+  --white: #f0f4ff;
+  --muted: #8892b0;
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: var(--sky);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Stars background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 80% 75%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 45%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 65%, rgba(255,255,255,0.2) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* ── TOP NAV ── */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.logo {
+  font-family: 'Baloo 2', cursive;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--yellow);
+  display: flex; align-items: center; gap: 8px;
+}
+.progress-bar-wrap {
+  flex: 1; margin: 0 20px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 30px; height: 10px; overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--green));
+  border-radius: 30px;
+  transition: width 0.6s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+.xp-badge {
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  color: #1a1a2e;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ── SCREEN SYSTEM ── */
+.screen { display: none; animation: fadeUp 0.5s ease both; }
+.screen.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── HERO SCREEN ── */
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+}
+.hero-emoji {
+  font-size: 80px;
+  display: block;
+  margin-bottom: 16px;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.hero h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(32px, 6vw, 52px);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--yellow), var(--orange), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: 17px; color: var(--muted); margin-bottom: 32px; line-height: 1.6;
+}
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin-bottom: 32px;
+}
+.chapter-card {
+  background: var(--card);
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+.chapter-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  opacity: 0.12;
+  transition: opacity 0.2s;
+}
+.chapter-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.2); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+.chapter-card:hover::before { opacity: 0.22; }
+.chapter-card .icon { font-size: 36px; margin-bottom: 8px; }
+.chapter-card h3 { font-family: 'Baloo 2', cursive; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.chapter-card p { font-size: 12px; color: var(--muted); }
+.chapter-card .tag {
+  position: absolute; top: 10px; right: 10px;
+  font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+  background: rgba(255,255,255,0.12); color: var(--muted);
+}
+.chapter-card.done .tag { background: var(--green); color: #000; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px;
+  border: none; border-radius: 50px; cursor: pointer;
+  font-family: 'Baloo 2', cursive; font-size: 17px; font-weight: 700;
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+.btn:active { transform: translateY(0); }
+.btn-primary { background: linear-gradient(135deg, var(--teal), var(--green)); color: #0a2a2a; }
+.btn-secondary { background: rgba(255,255,255,0.1); color: var(--white); border: 2px solid rgba(255,255,255,0.15); }
+.btn-orange { background: linear-gradient(135deg, var(--orange), var(--pink)); color: white; }
+.btn-yellow { background: linear-gradient(135deg, var(--yellow), var(--orange)); color: #1a1a2e; }
+
+/* ── LESSON LAYOUT ── */
+.lesson-header {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+}
+.lesson-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; flex-shrink: 0;
+}
+.lesson-title { font-family: 'Baloo 2', cursive; font-size: 26px; font-weight: 800; }
+.lesson-subtitle { font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+.card {
+  background: var(--card);
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 20px;
+}
+.card-accent {
+  border-color: rgba(0,180,216,0.3);
+  background: linear-gradient(135deg, rgba(0,180,216,0.08), rgba(6,214,160,0.05));
+}
+
+/* Explanation text */
+.explain {
+  font-size: 16px; line-height: 1.8; color: #ccd6f6;
+}
+.explain .hl { color: var(--yellow); font-weight: 700; }
+.explain .hl2 { color: var(--teal); font-weight: 700; }
+.explain .hl3 { color: var(--green); font-weight: 700; }
+
+/* ── ARRAY VISUAL ── */
+.array-container {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 8px; padding: 20px;
+}
+.array-row { display: flex; gap: 8px; }
+.dot {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  transition: transform 0.3s, opacity 0.3s;
+  animation: popIn 0.4s ease both;
+}
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.dot:hover { transform: scale(1.3); }
+
+/* Array controls */
+.array-controls {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  align-items: center; justify-content: center; margin-top: 16px;
+}
+.counter-group { display: flex; align-items: center; gap: 10px; }
+.counter-label { font-size: 14px; font-weight: 700; color: var(--muted); }
+.counter-val {
+  font-family: 'Baloo 2', cursive; font-size: 28px; font-weight: 800;
+  color: var(--yellow); min-width: 36px; text-align: center;
+}
+.counter-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: none;
+  background: rgba(255,255,255,0.1); color: var(--white);
+  font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, transform 0.1s;
+}
+.counter-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.1); }
+
+.equation-display {
+  font-family: 'Baloo 2', cursive;
+  font-size: 36px; font-weight: 800;
+  text-align: center; margin: 16px 0;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+.eq-num { color: var(--teal); }
+.eq-x { color: var(--pink); }
+.eq-ans { color: var(--green); }
+.eq-eq { color: var(--muted); }
+
+/* ── GROUPS VISUAL ── */
+.groups-wrap {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  justify-content: center; padding: 16px 0;
+}
+.group-box {
+  background: rgba(255,255,255,0.05);
+  border: 2px dashed rgba(255,255,255,0.2);
+  border-radius: 16px; padding: 14px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  min-width: 80px; justify-content: center; align-items: center;
+  animation: popIn 0.4s ease both;
+  transition: border-color 0.3s;
+}
+.group-box:hover { border-color: var(--teal); }
+
+/* ── TIPS ── */
+.tip-box {
+  background: linear-gradient(135deg, rgba(245,197,24,0.12), rgba(255,107,53,0.08));
+  border: 1.5px solid rgba(245,197,24,0.3);
+  border-radius: 14px; padding: 16px 20px;
+  display: flex; gap: 12px; align-items: flex-start; margin: 16px 0;
+}
+.tip-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.tip-text { font-size: 14px; font-weight: 600; color: #e2c97e; line-height: 1.6; }
+
+/* ── QUIZ ── */
+.quiz-q {
+  font-family: 'Baloo 2', cursive;
+  font-size: 22px; font-weight: 700;
+  text-align: center; margin-bottom: 20px;
+  line-height: 1.4;
+}
+.quiz-q span { color: var(--yellow); }
+.choices {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 20px;
+}
+.choice {
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(255,255,255,0.12);
+  border-radius: 14px; padding: 16px;
+  font-family: 'Baloo 2', cursive; font-size: 22px; font-weight: 800;
+  text-align: center; cursor: pointer;
+  transition: all 0.2s;
+}
+.choice:hover { background: rgba(0,180,216,0.15); border-color: var(--teal); transform: translateY(-2px); }
+.choice.correct { background: rgba(6,214,160,0.2); border-color: var(--green); color: var(--green); }
+.choice.wrong   { background: rgba(233,69,96,0.2);  border-color: var(--pink);  color: var(--pink); animation: shake 0.4s; }
+.choice.disabled { pointer-events: none; opacity: 0.5; }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.feedback {
+  text-align: center; font-family: 'Baloo 2', cursive;
+  font-size: 20px; font-weight: 700; min-height: 32px;
+  margin-bottom: 16px; transition: all 0.3s;
+}
+.feedback.good { color: var(--green); }
+.feedback.bad  { color: var(--pink); }
+
+.quiz-progress {
+  display: flex; gap: 8px; justify-content: center; margin-bottom: 20px;
+}
+.qp-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); transition: background 0.3s;
+}
+.qp-dot.done { background: var(--green); }
+.qp-dot.current { background: var(--yellow); transform: scale(1.3); }
+.qp-dot.wrong-dot { background: var(--pink); }
+
+/* ── TIMES TABLE ── */
+.times-table {
+  width: 100%; border-collapse: separate; border-spacing: 4px;
+  font-family: 'Baloo 2', cursive;
+}
+.times-table th, .times-table td {
+  width: 48px; height: 44px; text-align: center;
+  border-radius: 8px; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+}
+.times-table th {
+  background: var(--card2); color: var(--teal); font-size: 13px;
+}
+.times-table td {
+  background: rgba(255,255,255,0.05); color: #ccd6f6;
+}
+.times-table td:hover {
+  background: rgba(0,180,216,0.25); color: white;
+  transform: scale(1.15); z-index: 1; position: relative;
+}
+.times-table td.highlight-row { background: rgba(245,197,24,0.15); }
+.times-table td.highlight-col { background: rgba(0,180,216,0.15); }
+.times-table td.highlight-cell { background: var(--teal) !important; color: #000 !important; transform: scale(1.2); font-size: 16px; }
+
+/* ── SKIP COUNTING ── */
+.number-line {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center; padding: 16px 0;
+}
+.nl-num {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Baloo 2', cursive; font-size: 15px; font-weight: 700;
+  background: rgba(255,255,255,0.06); color: var(--muted);
+  transition: all 0.4s; cursor: default;
+}
+.nl-num.lit {
+  background: linear-gradient(135deg, var(--teal), var(--green));
+  color: #000; transform: scale(1.15);
+  box-shadow: 0 4px 16px rgba(0,180,216,0.4);
+}
+
+/* ── RESULT SCREEN ── */
+.result-screen { text-align: center; padding: 40px 20px; }
+.result-emoji { font-size: 80px; margin-bottom: 16px; animation: bounce 1.5s infinite; }
+.result-score {
+  font-family: 'Baloo 2', cursive;
+  font-size: 64px; font-weight: 800;
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.result-msg { font-size: 20px; color: var(--muted); margin: 8px 0 28px; }
+.stars-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 24px; }
+.star { font-size: 40px; animation: starPop 0.4s ease both; }
+@keyframes starPop {
+  from { transform: scale(0) rotate(-30deg); }
+  to   { transform: scale(1) rotate(0); }
+}
+
+/* ── NAV BUTTONS ── */
+.nav-buttons { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; margin-top: 24px; }
+
+/* ── CONFETTI ── */
+.confetti-piece {
+  position: fixed; width: 10px; height: 10px;
+  border-radius: 2px; pointer-events: none; z-index: 9999;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+
+/* responsive */
+@media (max-width: 500px) {
+  .choices { grid-template-columns: 1fr 1fr; }
+  .equation-display { font-size: 28px; }
+  .times-table th, .times-table td { width: 34px; height: 36px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP NAV -->
+  <div class="top-nav">
+    <div class="logo">✨ MathMagic</div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+    <div class="xp-badge" id="xpBadge">0 XP</div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SCREEN 0: HOME
+  ══════════════════════════════ -->
+  <div class="screen active" id="screen-home">
+    <div class="hero">
+      <span class="hero-emoji">🌟</span>
+      <h1>Multiplication<br>Magic!</h1>
+      <p>Learn multiplication step by step with<br>fun visuals, games, and challenges.</p>
+    </div>
+    <div class="chapters">
+      <div class="chapter-card" style="--c1:#00b4d8;--c2:#06d6a0" onclick="goLesson(1)">
+        <div class="tag" id="tag1">Lesson 1</div>
+        <div class="icon">🍎</div>
+        <h3>What is Multiplication?</h3>
+        <p>Groups of equal things</p>
+      </div>
+      <div class="chapter-card" style="--c1:#f5c518;--c2:#ff6b35" onclick="goLesson(2)">
+        <div class="tag" id="tag2">Lesson 2</div>
+        <div class="icon">🔢</div>
+        <h3>The Array Method</h3>
+        <p>Rows and columns</p>
+      </div>
+      <div class="chapter-card" style="--c1:#b388ff;--c2:#e94560" onclick="goLesson(3)">
+        <div class="tag" id="tag3">Lesson 3</div>
+        <div class="icon">⏭️</div>
+        <h3>Skip Counting</h3>
+        <p>Count by 2s, 5s, 10s</p>
+      </div>
+      <div class="chapter-card" style="--c1:#06d6a0;--c2:#00b4d8" onclick="goLesson(4)">
+        <div class="tag" id="tag4">Lesson 4</div>
+        <div class="icon">📊</div>
+        <h3>Times Table Explorer</h3>
+        <p>Interactive 10×10 grid</p>
+      </div>
+      <div class="chapter-card" style="--c1:#ff6b35;--c2:#e94560" onclick="goLesson(5)">
+        <div class="tag" id="tag5">Lesson 5</div>
+        <div class="icon">🎯</div>
+        <h3>Quiz Challenge!</h3>
+        <p>Test your skills</p>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <button class="btn btn-primary" onclick="goLesson(1)">🚀 Start Learning!</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SCREEN 1: WHAT IS MULTIPLICATION
+  ══════════════════════════════ -->
+  <div class="screen" id="screen-1">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:linear-gradient(135deg,#00b4d8,#06d6a0)">🍎</div>
+      <div>
+        <div class="lesson-title">What is Multiplication?</div>
+        <div class="lesson-subtitle">Lesson 1 of 5</div>
+      </div>
+    </div>
+
+    <div class="card card-accent">
+      <p class="explain">
+        Multiplication is just a <span class="hl">fast way of adding</span> the same number over and over again!<br><br>
+        Instead of writing <span class="hl2">3 + 3 + 3 + 3 = 12</span>, we can write <span class="hl3">4 × 3 = 12</span>.<br><br>
+        Think of it as <span class="hl">groups</span> — <strong>4 groups</strong> with <strong>3 things</strong> in each group!
+      </p>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">💡</div>
+      <div class="tip-text">The <strong>×</strong> symbol means "groups of". So <strong>4 × 3</strong> means <strong>"4 groups of 3"</strong>. Easy!</div>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:16px;font-weight:700;margin-bottom:16px;color:var(--muted);">
+        👇 Drag the sliders to see groups form!</div>
+      <div class="array-controls">
+        <div class="counter-group">
+          <button class="counter-btn" onclick="changeGroups(-1)">−</button>
+          <div>
+            <div class="counter-label">Groups</div>
+            <div class="counter-val" id="groupsVal">3</div>
+          </div>
+          <button class="counter-btn" onclick="changeGroups(1)">+</button>
+        </div>
+        <div style="font-family:'Baloo 2',cursive;font-size:28px;color:var(--pink);font-weight:800">×</div>
+        <div class="counter-group">
+          <button class="counter-btn" onclick="changePerGroup(-1)">−</button>
+          <div>
+            <div class="counter-label">In each</div>
+            <div class="counter-val" id="perGroupVal">4</div>
+          </div>
+          <button class="counter-btn" onclick="changePerGroup(1)">+</button>
+        </div>
+      </div>
+
+      <div class="equation-display">
+        <span class="eq-num" id="eqA">3</span>
+        <span class="eq-x">×</span>
+        <span class="eq-num" id="eqB">4</span>
+        <span class="eq-eq">=</span>
+        <span class="eq-ans" id="eqC">12</span>
+      </div>
+
+      <div class="groups-wrap" id="groupsWrap"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="goHome()">← Home</button>
+      <button class="btn btn-primary" onclick="goLesson(2)">Next Lesson →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SCREEN 2: ARRAY METHOD
+  ══════════════════════════════ -->
+  <div class="screen" id="screen-2">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:linear-gradient(135deg,#f5c518,#ff6b35)">🔢</div>
+      <div>
+        <div class="lesson-title">The Array Method</div>
+        <div class="lesson-subtitle">Lesson 2 of 5</div>
+      </div>
+    </div>
+
+    <div class="card card-accent">
+      <p class="explain">
+        An <span class="hl">array</span> arranges objects in <span class="hl2">rows</span> and <span class="hl3">columns</span>.<br><br>
+        Rows go <strong>across ↔</strong> and columns go <strong>up and down ↕</strong>.<br><br>
+        To find the total, multiply <span class="hl2">rows × columns</span>!
+      </p>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:15px;font-weight:700;margin-bottom:12px;color:var(--muted);">
+        🎮 Build your own array!</div>
+      <div class="array-controls">
+        <div class="counter-group">
+          <button class="counter-btn" onclick="changeRows(-1)">−</button>
+          <div>
+            <div class="counter-label">Rows ↕</div>
+            <div class="counter-val" id="rowsVal">3</div>
+          </div>
+          <button class="counter-btn" onclick="changeRows(1)">+</button>
+        </div>
+        <div style="font-family:'Baloo 2',cursive;font-size:28px;color:var(--pink);font-weight:800">×</div>
+        <div class="counter-group">
+          <button class="counter-btn" onclick="changeCols(-1)">−</button>
+          <div>
+            <div class="counter-label">Cols ↔</div>
+            <div class="counter-val" id="colsVal">5</div>
+          </div>
+          <button class="counter-btn" onclick="changeCols(1)">+</button>
+        </div>
+      </div>
+
+      <div class="equation-display">
+        <span class="eq-num" id="arrEqA">3</span>
+        <span class="eq-x">×</span>
+        <span class="eq-num" id="arrEqB">5</span>
+        <span class="eq-eq">=</span>
+        <span class="eq-ans" id="arrEqC">15</span>
+      </div>
+
+      <div class="array-container" id="arrayWrap"></div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">🔄</div>
+      <div class="tip-text"><strong>Cool trick!</strong> You can flip it around — <strong>3 × 5</strong> and <strong>5 × 3</strong> always give the same answer! This is called the <strong>Commutative Property</strong>.</div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="goLesson(1)">← Back</button>
+      <button class="btn btn-primary" onclick="goLesson(3)">Next Lesson →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SCREEN 3: SKIP COUNTING
+  ══════════════════════════════ -->
+  <div class="screen" id="screen-3">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:linear-gradient(135deg,#b388ff,#e94560)">⏭️</div>
+      <div>
+        <div class="lesson-title">Skip Counting</div>
+        <div class="lesson-subtitle">Lesson 3 of 5</div>
+      </div>
+    </div>
+
+    <div class="card card-accent">
+      <p class="explain">
+        <span class="hl">Skip counting</span> means jumping by the <span class="hl2">same number</span> each time.<br><br>
+        Skip count by <strong>3</strong>: <span class="hl3">3, 6, 9, 12, 15…</span><br>
+        This is the same as the <strong>3 times table</strong>! <span class="hl">3×1=3, 3×2=6, 3×3=9…</span>
+      </p>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="font-family:'Baloo 2',cursive;font-size:16px;font-weight:700;color:var(--muted);margin-bottom:12px;">Choose a number to skip count by:</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-secondary" onclick="setSkip(2)" id="sk2" style="padding:10px 20px;font-size:16px">×2</button>
+          <button class="btn btn-secondary" onclick="setSkip(3)" id="sk3" style="padding:10px 20px;font-size:16px">×3</button>
+          <button class="btn btn-secondary" onclick="setSkip(5)" id="sk5" style="padding:10px 20px;font-size:16px">×5</button>
+          <button class="btn btn-secondary" onclick="setSkip(10)" id="sk10" style="padding:10px 20px;font-size:16px">×10</button>
+        </div>
+      </div>
+
+      <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:15px;font-weight:700;color:var(--muted);margin-bottom:8px;">
+        Tap ▶ to light up multiples of <span id="skipLabel" style="color:var(--yellow)">2</span>!
+      </div>
+
+      <div class="number-line" id="numberLine"></div>
+
+      <div style="text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-orange" onclick="animateSkip()" id="skipBtn">▶ Animate!</button>
+        <button class="btn btn-secondary" onclick="resetSkip()">↺ Reset</button>
+      </div>
+
+      <div style="text-align:center;margin-top:16px;font-family:'Baloo 2',cursive;font-size:18px;font-weight:700;min-height:32px;color:var(--green)" id="skipSeq"></div>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">🎵</div>
+      <div class="tip-text">Counting by <strong>5s</strong> always ends in <strong>0 or 5</strong>. Counting by <strong>10s</strong> always ends in <strong>0</strong>. These patterns make multiplication super easy!</div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="goLesson(2)">← Back</button>
+      <button class="btn btn-primary" onclick="goLesson(4)">Next Lesson →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SCREEN 4: TIMES TABLE
+  ══════════════════════════════ -->
+  <div class="screen" id="screen-4">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:linear-gradient(135deg,#06d6a0,#00b4d8)">📊</div>
+      <div>
+        <div class="lesson-title">Times Table Explorer</div>
+        <div class="lesson-subtitle">Lesson 4 of 5</div>
+      </div>
+    </div>
+
+    <div class="card card-accent">
+      <p class="explain">
+        The <span class="hl">times table</span> shows you every multiplication answer at a glance.<br><br>
+        <span class="hl2">Hover over any cell</span> to see the equation highlighted!
+      </p>
+    </div>
+
+    <div class="card" style="overflow-x:auto">
+      <div style="text-align:center;font-family:'Baloo 2',cursive;font-size:28px;font-weight:800;min-height:40px;margin-bottom:12px;color:var(--teal)" id="tableCaption">Hover a cell!</div>
+      <table class="times-table" id="timesTable"></table>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-icon">🏆</div>
+      <div class="tip-text"><strong>Diagonal secret!</strong> The numbers along the top-left to bottom-right diagonal (1, 4, 9, 16, 25…) are called <strong>perfect squares</strong> — a number multiplied by itself!</div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="goLesson(3)">← Back</button>
+      <button class="btn btn-primary" onclick="goLesson(5)">🎯 Take the Quiz!</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SCREEN 5: QUIZ
+  ══════════════════════════════ -->
+  <div class="screen" id="screen-5">
+    <div class="lesson-header">
+      <div class="lesson-icon" style="background:linear-gradient(135deg,#ff6b35,#e94560)">🎯</div>
+      <div>
+        <div class="lesson-title">Quiz Challenge!</div>
+        <div class="lesson-subtitle">Lesson 5 of 5 · 8 questions</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div class="quiz-q" id="quizQ">Loading...</div>
+      <div class="choices" id="quizChoices"></div>
+      <div class="feedback" id="quizFeedback"></div>
+      <div style="text-align:center">
+        <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn" style="display:none">Next Question →</button>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="goLesson(4)">← Back</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       SCREEN: RESULT
+  ══════════════════════════════ -->
+  <div class="screen" id="screen-result">
+    <div class="result-screen">
+      <div class="result-emoji" id="resultEmoji">🎉</div>
+      <div class="result-score" id="resultScore">8/8</div>
+      <div class="result-msg" id="resultMsg">Amazing! You're a Multiplication Master!</div>
+      <div class="stars-row" id="starsRow"></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-yellow" onclick="retryQuiz()">🔄 Try Again</button>
+        <button class="btn btn-primary" onclick="goHome()">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .app -->
+
+<script>
+// ══ STATE ══
+let xp = 0;
+let lessonsVisited = new Set();
+let groups = 3, perGroup = 4;
+let rows = 3, cols = 5;
+let skipNum = 2, skipAnimTimer = null;
+let quizIdx = 0, quizScore = 0, quizAnswered = false;
+const EMOJIS = ['🍎','⭐','🎈','🌸','🦋','🍕','🌟','🎀','🐸','💎','🦄','🏆'];
+
+const quizQuestions = [
+  { q: 'What is 2 × 3?', a: 6, opts: [4, 6, 8, 5] },
+  { q: 'What is 4 × 5?', a: 20, opts: [15, 25, 20, 18] },
+  { q: 'What is 3 × 3?', a: 9, opts: [6, 9, 12, 8] },
+  { q: 'A box has 3 rows of 4 apples. How many apples?', a: 12, opts: [7, 10, 12, 9] },
+  { q: 'What is 5 × 6?', a: 30, opts: [28, 35, 25, 30] },
+  { q: 'Skip count by 4: 4, 8, 12, __?', a: 16, opts: [14, 15, 16, 18] },
+  { q: 'What is 7 × 2?', a: 14, opts: [12, 14, 16, 9] },
+  { q: 'What is 10 × 3?', a: 30, opts: [13, 30, 20, 33] },
+];
+
+// ══ XP & PROGRESS ══
+function addXP(n) {
+  xp += n;
+  document.getElementById('xpBadge').textContent = xp + ' XP';
+  document.getElementById('progressBar').style.width = Math.min(xp / 2, 100) + '%';
+}
+
+// ══ NAVIGATION ══
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goHome() { showScreen('home'); }
+
+function goLesson(n) {
+  showScreen(n);
+  if (!lessonsVisited.has(n)) {
+    lessonsVisited.add(n);
+    addXP(20);
+    if (n <= 4) document.getElementById('tag'+n).textContent = '✅ Done';
+  }
+  if (n === 1) renderGroups();
+  if (n === 2) renderArray();
+  if (n === 3) { initSkipLine(); }
+  if (n === 4) renderTimesTable();
+  if (n === 5) startQuiz();
+}
+
+// ══ LESSON 1: GROUPS ══
+const groupEmojis = ['🍎','⭐','🌸','🎈','🦋','🍕','🌟','🎀','🐸','💎'];
+
+function renderGroups() {
+  const wrap = document.getElementById('groupsWrap');
+  wrap.innerHTML = '';
+  document.getElementById('groupsVal').textContent = groups;
+  document.getElementById('perGroupVal').textContent = perGroup;
+  document.getElementById('eqA').textContent = groups;
+  document.getElementById('eqB').textContent = perGroup;
+  document.getElementById('eqC').textContent = groups * perGroup;
+  const emoji = groupEmojis[groups % groupEmojis.length];
+  for (let g = 0; g < groups; g++) {
+    const box = document.createElement('div');
+    box.className = 'group-box';
+    for (let i = 0; i < perGroup; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot';
+      d.style.animationDelay = (g * perGroup + i) * 0.04 + 's';
+      d.textContent = emoji;
+      box.appendChild(d);
+    }
+    wrap.appendChild(box);
+  }
+}
+
+function changeGroups(d) {
+  groups = Math.max(1, Math.min(8, groups + d)); renderGroups();
+}
+function changePerGroup(d) {
+  perGroup = Math.max(1, Math.min(8, perGroup + d)); renderGroups();
+}
+
+// ══ LESSON 2: ARRAY ══
+const arrayColors = ['#00b4d8','#06d6a0','#f5c518','#b388ff','#ff6b35','#e94560','#80ffdb','#ffb3c6'];
+
+function renderArray() {
+  const wrap = document.getElementById('arrayWrap');
+  wrap.innerHTML = '';
+  document.getElementById('rowsVal').textContent = rows;
+  document.getElementById('colsVal').textContent = cols;
+  document.getElementById('arrEqA').textContent = rows;
+  document.getElementById('arrEqB').textContent = cols;
+  document.getElementById('arrEqC').textContent = rows * cols;
+  for (let r = 0; r < rows; r++) {
+    const row = document.createElement('div');
+    row.className = 'array-row';
+    for (let c = 0; c < cols; c++) {
+      const d = document.createElement('div');
+      d.className = 'dot';
+      d.style.background = arrayColors[r % arrayColors.length] + '33';
+      d.style.border = '2px solid ' + arrayColors[r % arrayColors.length];
+      d.style.animationDelay = (r * cols + c) * 0.03 + 's';
+      d.textContent = '●';
+      d.style.color = arrayColors[r % arrayColors.length];
+      row.appendChild(d);
+    }
+    wrap.appendChild(row);
+  }
+}
+
+function changeRows(d) { rows = Math.max(1, Math.min(8, rows + d)); renderArray(); }
+function changeCols(d) { cols = Math.max(1, Math.min(8, cols + d)); renderArray(); }
+
+// ══ LESSON 3: SKIP COUNTING ══
+function initSkipLine() {
+  skipNum = skipNum || 2;
+  buildNumberLine();
+  updateSkipButtons();
+}
+
+function buildNumberLine() {
+  const nl = document.getElementById('numberLine');
+  nl.innerHTML = '';
+  for (let i = 1; i <= 50; i++) {
+    const el = document.createElement('div');
+    el.className = 'nl-num';
+    el.textContent = i;
+    el.id = 'nl-' + i;
+    nl.appendChild(el);
+  }
+  document.getElementById('skipSeq').textContent = '';
+}
+
+function setSkip(n) {
+  skipNum = n;
+  document.getElementById('skipLabel').textContent = n;
+  resetSkip();
+  updateSkipButtons();
+}
+
+function updateSkipButtons() {
+  [2,3,5,10].forEach(n => {
+    const btn = document.getElementById('sk' + n);
+    if (btn) btn.style.background = n === skipNum ? 'rgba(0,180,216,0.3)' : '';
+  });
+}
+
+function animateSkip() {
+  resetSkip();
+  let step = 0;
+  const multiples = [];
+  for (let i = skipNum; i <= 50; i += skipNum) multiples.push(i);
+  const seq = [];
+
+  const btn = document.getElementById('skipBtn');
+  btn.disabled = true;
+
+  const timer = setInterval(() => {
+    if (step >= multiples.length) {
+      clearInterval(timer);
+      btn.disabled = false;
+      addXP(5);
+      return;
+    }
+    const val = multiples[step];
+    const el = document.getElementById('nl-' + val);
+    if (el) el.classList.add('lit');
+    seq.push(val);
+    document.getElementById('skipSeq').textContent = seq.join(' → ');
+    step++;
+  }, 350);
+  skipAnimTimer = timer;
+}
+
+function resetSkip() {
+  if (skipAnimTimer) clearInterval(skipAnimTimer);
+  document.getElementById('skipBtn').disabled = false;
+  for (let i = 1; i <= 50; i++) {
+    const el = document.getElementById('nl-' + i);
+    if (el) el.classList.remove('lit');
+  }
+  document.getElementById('skipSeq').textContent = '';
+}
+
+// ══ LESSON 4: TIMES TABLE ══
+function renderTimesTable() {
+  const table = document.getElementById('timesTable');
+  table.innerHTML = '';
+  // Header row
+  const thead = document.createElement('tr');
+  const thBlank = document.createElement('th');
+  thBlank.textContent = '×';
+  thead.appendChild(thBlank);
+  for (let c = 1; c <= 10; c++) {
+    const th = document.createElement('th');
+    th.textContent = c; thead.appendChild(th);
+  }
+  table.appendChild(thead);
+  // Body
+  for (let r = 1; r <= 10; r++) {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.textContent = r; tr.appendChild(th);
+    for (let c = 1; c <= 10; c++) {
+      const td = document.createElement('td');
+      td.textContent = r * c;
+      td.dataset.r = r; td.dataset.c = c;
+      td.addEventListener('mouseenter', () => highlightCell(r, c));
+      td.addEventListener('mouseleave', clearHighlight);
+      td.addEventListener('click', () => {
+        document.getElementById('tableCaption').textContent = r + ' × ' + c + ' = ' + (r*c);
+        addXP(1);
+      });
+      tr.appendChild(td);
+    }
+    table.appendChild(tr);
+  }
+}
+
+function highlightCell(r, c) {
+  document.querySelectorAll('.times-table td').forEach(td => {
+    td.classList.remove('highlight-row','highlight-col','highlight-cell');
+    if (+td.dataset.r === r) td.classList.add('highlight-row');
+    if (+td.dataset.c === c) td.classList.add('highlight-col');
+    if (+td.dataset.r === r && +td.dataset.c === c) td.classList.add('highlight-cell');
+  });
+  document.getElementById('tableCaption').textContent = r + ' × ' + c + ' = ' + (r*c);
+}
+function clearHighlight() {
+  document.querySelectorAll('.times-table td').forEach(td => {
+    td.classList.remove('highlight-row','highlight-col','highlight-cell');
+  });
+  document.getElementById('tableCaption').textContent = 'Hover a cell!';
+}
+
+// ══ LESSON 5: QUIZ ══
+function startQuiz() {
+  quizIdx = 0; quizScore = 0; quizAnswered = false;
+  renderQuizProgress();
+  renderQuestion();
+}
+
+function renderQuizProgress() {
+  const wrap = document.getElementById('quizProgress');
+  wrap.innerHTML = '';
+  quizQuestions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'qp-dot' + (i < quizIdx ? ' done' : i === quizIdx ? ' current' : '');
+    d.id = 'qd-' + i;
+    wrap.appendChild(d);
+  });
+}
+
+function renderQuestion() {
+  if (quizIdx >= quizQuestions.length) { showResult(); return; }
+  const q = quizQuestions[quizIdx];
+  quizAnswered = false;
+  document.getElementById('quizQ').innerHTML = 'Q' + (quizIdx+1) + ': <span>' + q.q + '</span>';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizFeedback').className = 'feedback';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const wrap = document.getElementById('quizChoices');
+  wrap.innerHTML = '';
+  // Shuffle options
+  const opts = [...q.opts].sort(() => Math.random() - 0.5);
+  opts.forEach(opt => {
+    const btn = document.createElement('div');
+    btn.className = 'choice';
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(opt, q.a, btn);
+    wrap.appendChild(btn);
+  });
+
+  renderQuizProgress();
+}
+
+function checkAnswer(chosen, correct, el) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const allChoices = document.querySelectorAll('.choice');
+  allChoices.forEach(c => c.classList.add('disabled'));
+
+  if (chosen === correct) {
+    el.classList.add('correct');
+    document.getElementById('quizFeedback').textContent = '🎉 Correct! Well done!';
+    document.getElementById('quizFeedback').className = 'feedback good';
+    quizScore++;
+    addXP(15);
+    document.getElementById('qd-' + quizIdx).className = 'qp-dot done';
+  } else {
+    el.classList.add('wrong');
+    allChoices.forEach(c => { if (+c.textContent === correct) c.classList.add('correct'); });
+    document.getElementById('quizFeedback').textContent = '❌ Not quite — the answer is ' + correct + '!';
+    document.getElementById('quizFeedback').className = 'feedback bad';
+    document.getElementById('qd-' + quizIdx).className = 'qp-dot wrong-dot';
+  }
+  document.getElementById('nextBtn').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  quizIdx++;
+  renderQuestion();
+}
+
+function showResult() {
+  showScreen('result');
+  const pct = quizScore / quizQuestions.length;
+  document.getElementById('resultScore').textContent = quizScore + '/' + quizQuestions.length;
+  const stars = pct === 1 ? 3 : pct >= 0.6 ? 2 : 1;
+  let emoji = pct === 1 ? '🏆' : pct >= 0.6 ? '🌟' : '💪';
+  let msg = pct === 1 ? "Perfect score! You're a Multiplication Master!" :
+            pct >= 0.6 ? "Great job! Keep practicing!" : "Good effort! Try again to improve!";
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultMsg').textContent = msg;
+
+  const sr = document.getElementById('starsRow');
+  sr.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.animationDelay = i * 0.2 + 's';
+    s.textContent = i < stars ? '⭐' : '☆';
+    sr.appendChild(s);
+  }
+
+  if (pct === 1) confetti();
+  addXP(pct === 1 ? 50 : pct >= 0.6 ? 25 : 10);
+  document.getElementById('tag5').textContent = '✅ Done';
+}
+
+function retryQuiz() { goLesson(5); }
+
+// ══ CONFETTI ══
+function confetti() {
+  const colors = ['#f5c518','#ff6b35','#00b4d8','#06d6a0','#e94560','#b388ff'];
+  for (let i = 0; i < 60; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left: ${Math.random()*100}vw;
+      top: -10px;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      width: ${6+Math.random()*8}px;
+      height: ${6+Math.random()*8}px;
+      animation-duration: ${1.5+Math.random()*2}s;
+      animation-delay: ${Math.random()*0.8}s;
+    `;
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+}
+
+// ══ INIT ══
+renderGroups();
+</script>
+</body>
+</html>
